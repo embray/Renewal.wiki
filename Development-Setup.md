@@ -78,6 +78,21 @@ This should download and extract all dependencies of the project into `./node_mo
 
 The app is already configured to use Expo, so there is no need to run `expo init` (you can see it's already been initialized with `app.json` which is a file output by Expo).
 
+To start the Expo development server, run either `expo start` or `npm start` (the latter is set up as an alias for the former).  It should output something like:
+
+    Starting project at /home/embray/src/Renewal/mobileapp
+    Expo DevTools is running at http://localhost:19002
+    Opening DevTools in the browser... (press shift-d to disable)
+    Starting Metro Bundler on port 19001.
+    Tunnel ready.
+
+Then it will print out a big QR code.  Sometimes it takes a few seconds to reach this point especially for the first time.  If you have a default browser configured it will open the "Expo Development Tools" interface in the browser, typically at `http://localhost:19002/`.  Here you can see logs from the JavaScript build process, as well as select the connection type through which your local development machine will send updates to the Expo app on your phone.  You can use the Expo app to either scan the QR code or, if you created an Expo account and are logged in on both ends, then the project will just show up automatically and you can connect to it.  For some reason it tends to default to "LAN" for the connection type, but this will of course only work if both your development machine and your phone are connected to the same network, and the network's firewall rules allow it.  One easy way I've found to this is to enable Wi-Fi hotspot mode on your phone, and use your development machine to connect to the phone's Wi-Fi hotspot.  It means you'll be using the internet connection through your phone (unless you also have an ethernet connection), but I found this also works well for development with Expo.
+
+If this doesn't work, you can change the connection type to "Tunnel", which sends the connection through the internet on Expo's servers.  This works well but *might* be a little slower.  It's worth experimenting which connection type works best for you.
+
+Once you connect the Expo app to your project, the local development machine will begin building the JavaScript bundle.  Here you might get errors if there are syntax or missing dependency errors in the code, or anything else that can cause built-time errors.  Fix the errors and it should keep rebuilding continuously until it works.  Then it sends the JavaScript bundle over to the app and loads it.
+
+
 # Development with Docker
 
 TODO
