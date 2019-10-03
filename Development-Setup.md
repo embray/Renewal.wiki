@@ -14,6 +14,7 @@ The mobile app is developed using [React Native](https://facebook.github.io/reac
 
 Following [these instructions](https://developer.mozilla.org/en-US/docs/Learn/Server-side/Express_Nodejs/development_environment) (we will not be creating a sample Express project, though you can if you want to learn how; I just used these instructions because they provided a nice summary of how to get started:
 
+    $ sudo apt install curl  # In case you don't already have curl
     $ curl -sL https://deb.nodesource.com/setup_10.x | sudo -E bash -
     $ sudo apt install -y nodejs
 
