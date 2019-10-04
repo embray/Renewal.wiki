@@ -108,7 +108,15 @@ in your `.profile` or `.bashrc`, or just run it manually.  This installs some sh
 
     $ mkvirtualenv -p /usr/bin/python3 --system-site-packages renewal
 
-Again, we use `--system-site-packages` to use the system Numpy, at the very least, if possible.  If that doesn't work then there are other approaches (e.g. conda, as previously mentioned).  If successful it should automatically activate the new virtualenv (you should see `(renewal)` inserted at the beginning of your shell prompt).  
+Again, we use `--system-site-packages` to use the system Numpy, at the very least, if possible.  If that doesn't work then there are other approaches (e.g. conda, as previously mentioned).  If successful it should automatically activate the new virtualenv (you should see `(renewal)` inserted at the beginning of your shell prompt).  Then run
+
+    $ pip install -r requirements.txt
+
+to install all the development requirements.  This also installs the local source package in editable mode (i.e. `pip install -e .`) which you can confirm by running:
+
+    $ python -c 'import newssourceaggregator; print(newssourceaggregator.__path__[0])'
+
+and it should print the path to your source tree.
 
 
 # Development with Docker
