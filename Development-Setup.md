@@ -96,4 +96,25 @@ Once you connect the Expo app to your project, the local development machine wil
 
 # Development with Docker
 
-TODO
+Follow the [official instructions](https://docs.docker.com/v17.09/engine/installation/linux/docker-ce/ubuntu/#set-up-the-repository) for installing Docker on Ubuntu (or other Linuxes).  For Debian and Ubuntu the steps typically look like:
+
+    $ sudo apt-get update
+    $ sudo apt-get install -y \
+        apt-transport-https \
+        ca-certificates \
+        curl \
+        software-properties-common
+    $ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+    $ sudo apt-key fingerprint 0EBFCD88  # Just to verify
+    $ sudo add-apt-repository \
+        "deb [arch=amd64] https://download.docker.com/linux/ubuntu \
+        $(lsb_release -cs) \
+        stable"
+    $ sudo apt-get update
+    $ sudo apt-get install docker-ce
+
+For convenience's sake you should also add yourself to the `docker` group so that you can work with the Docker daemon without using `sudo`:
+
+    $ sudo adduser "$(whoami)" docker
+
+Keep in mind you will need to start a new login session for the new group to take effect.
