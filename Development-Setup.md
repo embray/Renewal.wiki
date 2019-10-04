@@ -94,6 +94,23 @@ If this doesn't work, you can change the connection type to "Tunnel", which send
 Once you connect the Expo app to your project, the local development machine will begin building the JavaScript bundle.  Here you might get errors if there are syntax or missing dependency errors in the code, or anything else that can cause built-time errors.  Fix the errors and it should keep rebuilding continuously until it works.  Then it sends the JavaScript bundle over to the app and loads it.
 
 
+# Backend
+
+Make sure at a minimum the following packages are installed so that you can easily install the requirements from `requirements.txt` in a virtualenv.  It helps to install Numpy system-wide, as long as the system Numpy is recent enough (otherwise you may need to resort to using conda, or worse, building Numpy yourself).  This is also only an issue for local development; not running the app in a Docker container:
+
+    $ sudo apt install python3 python3-dev python3-numpy virtualenvwrapper build-essential
+
+I like to use virtualenvwrapper but this is optional.  After it's installed you can put something like
+
+    source /usr/share/virtualenvwrapper/virtualenvwrapper.sh
+
+in your `.profile` or `.bashrc`, or just run it manually.  This installs some shell functions for convenient management of virtualenvs.  Then make a virtualenv for the project like:
+
+    $ mkvirtualenv -p /usr/bin/python3 --system-site-packages renewal
+
+Again, we use `--system-site-packages` to use the system Numpy, at the very least, if possible.  If that doesn't work then there are other approaches (e.g. conda, as previously mentioned).  If successful it should automatically activate the new virtualenv (you should see `(renewal)` inserted at the beginning of your shell prompt).  
+
+
 # Development with Docker
 
 Follow the [official instructions](https://docs.docker.com/v17.09/engine/installation/linux/docker-ce/ubuntu/#set-up-the-repository) for installing Docker on Ubuntu (or other Linuxes).  For Debian and Ubuntu the steps typically look like:
