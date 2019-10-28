@@ -136,10 +136,15 @@ Follow the [official instructions](https://docs.docker.com/v17.09/engine/install
         $(lsb_release -cs) \
         stable"
     $ sudo apt-get update
-    $ sudo apt-get install docker-ce docker-compose
+    $ sudo apt-get install docker-ce
 
 For convenience's sake you should also add yourself to the `docker` group so that you can work with the Docker daemon without using `sudo`:
 
     $ sudo adduser "$(whoami)" docker
 
 Keep in mind you will need to start a new login session for the new group to take effect.
+
+It will also be useful to install `docker-compose`, which unfortunately doesn't have up-to-date packages (don't be tempted to `apt install docker-compose`; you'll get a very old version):
+
+    $ sudo curl -L "https://github.com/docker/compose/releases/download/1.24.1/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+    $ sudo chmod +x /usr/local/bin/docker-compose
